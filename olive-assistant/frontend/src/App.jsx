@@ -126,9 +126,7 @@ export default function App() {
 
       {/* ── Header — exact .chat-win-header style from landing ── */}
       <div style={S.header}>
-        <div style={S.avatar}>
-          <img src="/logo.png" alt="Samaani" style={{ width: 42, height: 42, objectFit: 'contain', borderRadius: '50%' }} />
-        </div>
+        <div style={S.avatar}>🌿</div>
         <div style={{ flex: 1 }}>
           <div style={S.hname}>سماني زيتوني</div>
           <div style={S.hstatus}>
@@ -245,9 +243,7 @@ function Bubble({ m }) {
     <div className={`sz-msg sz-msg-${m.role}`}>
       {!isUser && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
-          <div style={S.botIcon}>
-            <img src="/logo.png" alt="" style={{ width: 18, height: 18, objectFit: 'contain', borderRadius: '50%' }} />
-          </div>
+          <div style={S.botIcon}>🌿</div>
           <span style={S.botName}>Samaani</span>
         </div>
       )}
@@ -315,11 +311,10 @@ const S = {
   /* .chat-win-avatar */
   avatar: {
     width: 42, height: 42, borderRadius: '50%',
-    overflow: 'hidden',
+    background: 'linear-gradient(135deg,#2C3A1E,#7A9E6B)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    flexShrink: 0,
+    fontSize: '1.2rem', flexShrink: 0,
     boxShadow: '0 0 0 3px rgba(122,158,107,.2)',
-    background: 'transparent',
   },
   /* .chat-win-name */
   hname: {
