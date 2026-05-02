@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-multipart
+anthropic
+openai-whisper
+edge-tts
+requests
+beautifulsoup4
+pdfplumber
+sentence-transformers
+faiss-cpu
+numpy
+Pillow
+onnxruntime
+python-dotenv
+aiofiles
+httpx

@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+data/raw/
+data/*.faiss
+data/*.json
+node_modules/
+dist/
+frontend/dist/
+models/
+*.pth
+*.onnx

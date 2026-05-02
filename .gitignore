@@ -1,0 +1,18 @@
+# Git ignore for agritech root
+.claude/
+node_modules/
+dist/
+*.pyc
+__pycache__/
+.env
+.venv/
+env/
+venv/
+*.log
+
+# Project specific ignores
+olive-assistant/data/
+olive-assistant/backend/vision/*.onnx
+olive-assistant/backend/vision/*.pth
+olive-assistant/frontend/dist/
+olive-assistant/frontend/node_modules/
