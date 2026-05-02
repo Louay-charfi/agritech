@@ -36,8 +36,16 @@ async def lifespan(app: FastAPI):
     global classifier, asr, retriever, assistant
     print("Loading models…")
     classifier = OliveClassifier()
-    asr        = WhisperASR()
-    retriever  = RAGRetriever()
+    try:
+        asr = WhisperASR()
+    except Exception as e:
+        asr = None
+        print(f"ASR disabled: {e}")
+    try:
+        retriever = RAGRetriever()
+    except Exception as e:
+        retriever = None
+        print(f"RAG disabled: {e}")
     assistant  = OliveAssistant()
     print("All models ready.")
     yield
@@ -84,6 +92,8 @@ async def classify(image: UploadFile = File(...)):
 
 @app.post("/transcribe")
 async def transcribe(audio: UploadFile = File(...)):
+    if asr is None:
+        raise HTTPException(status_code=503, detail="Speech transcription is not available on this server.")
     data = await audio.read()
     mime = audio.content_type or ""
     ext  = ".ogg" if "ogg" in mime else ".mp4" if "mp4" in mime else ".webm"
@@ -96,6 +106,12 @@ async def transcribe(audio: UploadFile = File(...)):
 
 @app.post("/ask")
 async def ask(body: AskRequest):
+    disease_info = {
+        "disease_ar":  body.disease,
+        "disease_fr":  body.disease,
+        "confidence":  body.confidence,
+    } if body.disease else None
+
     # Reject if image was flagged as non-plant
     if body.disease == "not_leaf":
         msg = "آسف يا صاحبي، هاذي مش صورة نبتة. عاود صوّر ورقة زيتون باش نقدر نساعدك 🌿"
@@ -135,7 +151,7 @@ async def ask(body: AskRequest):
     disease_context = f"المرض المكتشف: {body.disease}" if body.disease and body.confidence > 0.45 else ""
 
     # RAG search — returns None if below relevance threshold
-    chunks = retriever.search(search_query, disease_context)
+    chunks = retriever.search(search_query, disease_context) if retriever else None
 
     if chunks is None:
         # RAG had no match — answer from built-in olive expertise
@@ -145,13 +161,6 @@ async def ask(body: AskRequest):
         audio_bytes = await synthesize(result["answer"])
         result["audio_b64"] = base64.b64encode(audio_bytes).decode()
         return result
-
-    # Generate answer
-    disease_info = {
-        "disease_ar":  body.disease,
-        "disease_fr":  body.disease,
-        "confidence":  body.confidence,
-    } if body.disease else None
 
     result = assistant.generate(body.question, chunks, disease_info)
 

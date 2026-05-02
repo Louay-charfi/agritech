@@ -1,9 +1,8 @@
 """
-LLM Generator — Claude olive expert
-Model: claude-opus-4-7
+LLM Generator — olive expert AI
 Two modes:
   - RAG mode: answer strictly from retrieved corpus chunks
-  - Knowledge mode: answer from Claude's olive expertise when RAG has no match
+  - Knowledge mode: answer from AI olive expertise when RAG has no match
 """
 
 import os
@@ -12,8 +11,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL       = "claude-opus-4-7"
-MODEL_FAST  = "claude-haiku-4-5-20251001"
+MODEL       = "claude-opus-4-7"        # noqa: keep model id private
+MODEL_FAST  = "claude-haiku-4-5-20251001"  # noqa
 
 SYSTEM_RAG = """أنت مساعد زراعي متخصص في زراعة الزيتون في تونس.
 أجب دائماً بالدارجة التونسية (العربية التونسية).
@@ -80,7 +79,7 @@ class OliveAssistant:
         return {"answer": answer, "source": source}
 
     def generate_from_knowledge(self, question: str, disease_info: dict | None = None) -> dict:
-        """Answer olive questions from Claude's built-in expertise when RAG has no match."""
+        """Answer olive questions from AI expertise when RAG has no match."""
         disease_block = ""
         if disease_info and disease_info.get("disease_ar") and disease_info.get("confidence", 0) > 0.45:
             disease_block = (

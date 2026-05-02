@@ -11,7 +11,7 @@ start "Backend" cmd /k "cd /d c:\Users\Mega-Pc\agritech\olive-assistant && pytho
 
 :: Wait a moment then start frontend
 timeout /t 3 /nobreak >nul
-start "Frontend" cmd /k "cd /d c:\Users\Mega-Pc\agritech\olive-assistant\frontend && "C:\Program Files\nodejs\npm.cmd" run dev"
+start "Frontend" cmd /k "set PATH=C:\Program Files\nodejs;%PATH% && cd /d c:\Users\Mega-Pc\agritech\olive-assistant\frontend && npm run dev"
 
 :: Wait for frontend then open browser
 timeout /t 8 /nobreak >nul
