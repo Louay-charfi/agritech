@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: samaani-backend
+    runtime: python
+    rootDir: olive-assistant
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11"
+
+  - type: web
+    name: samaani-frontend
+    runtime: node
+    rootDir: olive-assistant/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false

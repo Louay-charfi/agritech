@@ -27,9 +27,9 @@ _ai_client = None
 def _get_client():
     global _ai_client
     if _ai_client is None:
-        api_key = os.getenv("AI_API_KEY")
+        api_key = os.getenv("ANTHROPIC_API_KEY")
         if not api_key:
-            raise EnvironmentError("AI_API_KEY not set in .env")
+            raise EnvironmentError("ANTHROPIC_API_KEY not set in .env")
         _ai_client = anthropic.Anthropic(api_key=api_key)
     return _ai_client
 

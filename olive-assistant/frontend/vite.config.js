@@ -10,4 +10,7 @@ export default defineConfig({
       'Cache-Control': 'no-store',
     },
   },
+  build: {
+    outDir: 'dist',
+  },
 })
